@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # The build stage runs on the build host (dist/ does not depend on the CPU), so a multi-arch build
 # emulates only the nginx runtime stage under QEMU.
-FROM --platform=$BUILDPLATFORM node:24.22.0-alpine@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f AS build
+FROM --platform=$BUILDPLATFORM node:26.13.1-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
 RUN npm install --global pnpm@12.15.0
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
